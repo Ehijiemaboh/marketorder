@@ -33,7 +33,7 @@ const [selectedOrder, setSelectedOrder] = useState(null);
       action:"Action"}]
 
   return (
-   <div className="flex flex-col lg:flex-row h-screen w-full bg-[#F3F2F7] font-sans antialiased text-gray-900 overflow-hidden relative">
+   <div className="flex flex-col md:flex-row h-screen w-full bg-[#F3F2F7] font-sans antialiased text-gray-900 overflow-hidden relative">
   
   {/* 1. MOBILE BACKDROP OVERLAY (Dim background when menu opens) */}
   {isOpen && (
@@ -127,13 +127,13 @@ const [selectedOrder, setSelectedOrder] = useState(null);
   <div className="flex flex-1 flex-col overflow-hidden">
     <div className="flex flex-row bg-white py-4 m-0 px-6 mb-0 items-center border-b border-[#E6E4EE] shadow-sm">
       <div className="flex flex-row justify-between w-full items-center">
-        <button 
-          onClick={() => setIsOpen(!isOpen)} 
-          className="md:hidden text-gray-600 focus:outline-none z-50 p-2"
-          aria-label="Toggle Menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+       <button 
+      onClick={() => setIsOpen(true)} 
+      className={`md:hidden text-gray-600 focus:outline-none p-2 ${isOpen ? 'invisible' : 'visible'}`}
+      aria-label="Open Menu"
+    >
+      <Menu size={24} />
+</button>
         <div className="block md:hidden font-bold text-[#1A0066]">Auto-Naija Mart</div>
         <div className='flex flex-row items-center gap-4 md:ml-auto'>
           <img className="w-5 h-5 cursor-pointer" src={bell} alt="bell" />
