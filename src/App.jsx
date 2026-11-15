@@ -20,7 +20,7 @@ import React, { useState } from 'react';
 export default function Dashboard() {
     const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Active');
-  const [selectedOrder, setSelectedOrder] = useState('ORD-7829');
+const [selectedOrder, setSelectedOrder] = useState(null);
 
   const ordersData = [
     { id: '#ORD-7829', name: 'Brake Pads (Toyota)', date: 'Today, 10:45 AM', status: 'ACTIVE' },
@@ -143,70 +143,27 @@ export default function Dashboard() {
     </div>
 
     {/* RESPONSIVE BODY CONTENT */}
-    <div className="flex flex-col flex-1 p-8 px-0 gap-6 lg:flex-row overflow-scroll sm:p-4 pt-0 m-4">
+    <div className="flex flex-col flex-1 min-w-0 min-h-0 p-8 px-0 gap-6 lg:flex-row overflow-scroll sm:p-4 pt-0 m-4">
     
       {/* 2. MAIN CENTER CONTENT: ORDERS LISTING */}
-       <main className="flex-1 flex mt-5 flex-col bg-[#FAF9FF] border border-slate-100 p-6">
-        <div className="flex flex-row justify-between m-4 items-center shrink-0 lg:initial">
-          <h2 className="text-xl font-bold text-gray-900">Orders</h2>
-          <button className="border border-gray-300 rounded-md px-4 py-1 text-xs font-medium bg-white hover:bg-gray-50 shadow-sm transition-all">
-            Filter
-          </button>
-        </div>
+    <div className="relative flex-1 flex min-w-0 min-h-0 mt-5">
 
-        <div className="flex bg-[#EAE8F3] p-1 rounded-lg self-start mb-6">
-          {['Active', 'Dispatch', 'Completed'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-1.5 rounded-md text-xs font-medium transition-all ${
-                activeTab === tab
-                  ? 'bg-[#240090] text-white shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        {/* Table View */}
-        <div className="flex flex-col min-w-full sm:min-w-0 lg:min-w-0">
-          <div className="grid grid-cols-12 gap-4 px-4 py-3 border-b border-[#E6E4EE] text-[11px] font-bold text-[#8A8A9E] tracking-wider uppercase">
-            <div className="col-span-2">Order ID</div>
-            <div className="col-span-4">Part Name</div>
-            <div className="col-span-3">Date</div>
-            <div className="col-span-2">Status</div>
-            <div className="col-span-1 text-right">Action</div>
-          </div>
-
-          <div className="divide-y divide-[#F0EFF5]">
-            {ordersData.map((order, idx) => (
-              <div
-                key={idx}
-                onClick={() => setSelectedOrder(order.id.replace('#', ''))}
-                className="grid grid-cols-12 gap-4 items-center px-4 py-4 hover:bg-gray-50 cursor-pointer transition-colors"
-              >
-                <div className="col-span-2 text-xs font-bold text-gray-700">{order.id}</div>
-                <div className="col-span-4 text-xs font-semibold text-gray-900 truncate">{order.name}</div>
-                <div className="col-span-3 text-xs text-gray-500">{order.date}</div>
-                <div className="col-span-2">
-                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    order.status === 'ACTIVE' ? 'bg-[#ECE7FF] text-[#3F00B5]' : 'bg-gray-100 text-gray-600'
-                  }`}>
-                    <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${order.status === 'ACTIVE' ? 'bg-[#3F00B5]' : 'bg-gray-400'}`}></span>
-                    {order.status}
-                  </span>
-                </div>
-                <div className="col-span-1 text-right text-gray-300 text-lg select-none">&rsaquo;</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </main>
+       
 
       {/* 3. RIGHT DETAILS SIDEBAR - Shifts below main contents on tablet/mobile screens */}
-  <section className="w-full lg:w-96 bg-white border border-[#E6E4EE] lg:border-none lg:bg-transparent rounded-xl p-5 flex flex-col justify-start h-auto flex-shrink-0 shadow-sm lg:shadow-none">
+    {selectedOrder ? (
+<section className= " inset-0 z-20 lg:inset-y-0 lg:left-auto w-full bg-white border p-5 flex-1 flex-col justify-start overflow-y-auto shadow-xl lg:w-96 bg-white border lg:border-none lg:bg-transparent rounded-xl p-5 flex flex-col justify-start h-auto flex-shrink-0 shadow-sm lg:shadow-none">
+        <div className="flex justify-between items-center mb-4">
+        <h3 className="text-base font-bold text-gray-900">
+          Order #{selectedOrder}
+        </h3>
+        <button
+          onClick={() => setSelectedOrder(null)}
+          className="text-gray-400 hover:text-gray-700 text-sm font-medium px-2 py-1"
+        >
+          Close ✕
+        </button>
+      </div>
         <div className="space-y-4 pr-1">
           
           {/* Active Target Banner */}
@@ -288,11 +245,64 @@ export default function Dashboard() {
             </button>
         </div>
       </section>
+    ):(<main className="flex-1 flex mt-5 flex-col bg-[#FAF9FF] border border-slate-100 p-6">
+        <div className="flex flex-row justify-between m-4 items-center shrink-0 lg:initial">
+          <h2 className="text-xl font-bold text-gray-900">Orders</h2>
+          <button className="border border-gray-300 rounded-md px-4 py-1 text-xs font-medium bg-white hover:bg-gray-50 shadow-sm transition-all">
+            Filter
+          </button>
+        </div>
 
+        <div className="flex bg-[#EAE8F3] p-1 rounded-lg self-start mb-6">
+          {['Active', 'Dispatch', 'Completed'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 py-1.5 rounded-md text-xs font-medium transition-all ${
+                activeTab === tab
+                  ? 'bg-[#240090] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        {/* Table View */}
+      <div className="w-full overflow-x-auto">
+        <div className="flex flex-col min-w-[600px] sm:min-w-0 lg:min-w-0">
+          <div className="grid grid-cols-12 gap-4 px-4 py-3 border-b border-[#E6E4EE] text-[11px] font-bold text-[#8A8A9E] tracking-wider uppercase">
+            <div className="col-span-2">Order ID</div>
+            <div className="col-span-4">Part Name</div>
+            <div className="col-span-3">Date</div>
+            <div className="col-span-2">Status</div>
+            <div className="col-span-1 text-right">Action</div>
+          </div>
+
+          <div className="divide-y divide-[#F0EFF5]">
+            {ordersData.map((order, idx) => (
+              <div
+                key={idx}
+            onClick={() => idx === 0 && setSelectedOrder(order.id.replace('#', ''))}                className="grid grid-cols-12 gap-4 items-center px-4 py-4 hover:bg-gray-50 cursor-pointer transition-colors"
+              >
+                <div className="col-span-2 text-xs font-bold text-gray-700">{order.id}</div>
+                <div className="col-span-4 text-xs font-semibold text-gray-900 truncate">{order.name}</div>
+                <div className="col-span-3 text-xs text-gray-500">{order.date}</div>
+                <div className="col-span-2">
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    order.status === 'ACTIVE' ? 'bg-[#ECE7FF] text-[#3F00B5]' : 'bg-gray-100 text-gray-600'
+                  }`}>
+                    <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${order.status === 'ACTIVE' ? 'bg-[#3F00B5]' : 'bg-gray-400'}`}></span>
+                    {order.status}
+                  </span>
+                </div>
+                <div className="col-span-1 text-right text-gray-300 text-lg select-none">&rsaquo;</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      </main>)}</div>
     </div>
-  </div>
-</div>
-
-  );
-}
-
+</div></div>)}
